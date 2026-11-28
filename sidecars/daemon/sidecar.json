@@ -1,0 +1,13 @@
+{
+  "command": "node",
+  "args": [
+    "main.mjs"
+  ],
+  "env": {
+    "NODE_USE_ENV_PROXY": "1"
+  },
+  "restart_policy": "always",
+  "display_name": "中文会话标题后台服务",
+  "description": "通过本机 CDP 自动监测新生成的英文会话标题并写回极简简体中文标题。",
+  "has_web_ui": false
+}

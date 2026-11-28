@@ -1,0 +1,11 @@
+{
+  "enabled": true,
+  "engine": "edge",
+  "targetLang": "zh-CN",
+  "pollIntervalMs": 4000,
+  "protectedTerms": [
+    "MyCustomApp",
+    "InternalSDK"
+  ],
+  "ai": null
+}

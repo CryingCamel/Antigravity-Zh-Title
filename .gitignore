@@ -1,0 +1,12 @@
+.data/
+*.log
+*.pid
+*.tmp
+config.json
+state.json
+pending.json
+node_modules/
+.DS_Store
+Thumbs.db
+dist/
+*.zip

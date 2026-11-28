@@ -1,0 +1,20 @@
+{
+  "name": "antigravity-zh-title",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "description": "Automatically convert English Antigravity conversation titles into concise Simplified Chinese noun phrases via a zero-dependency Sidecar.",
+  "author": "CryingCamel <https://github.com/CryingCamel>",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/CryingCamel/Antigravity-Zh-Title.git"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "check": "node --check scripts/translator.mjs && node --check scripts/storage.mjs && node --check scripts/translate-title.mjs && node --check scripts/on-stop.mjs && node --check sidecars/daemon/main.mjs"
+  }
+}

@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" fill="none">
+  <defs>
+    <linearGradient id="bgGrad" x1="16" y1="14" x2="112" y2="114" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1E3A5F"/>
+      <stop offset="55%" stop-color="#172554"/>
+      <stop offset="100%" stop-color="#0F172A"/>
+    </linearGradient>
+    <linearGradient id="accentGrad" x1="30" y1="24" x2="104" y2="96" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="100%" stop-color="#818CF8"/>
+    </linearGradient>
+    <linearGradient id="badgeGrad" x1="78" y1="74" x2="114" y2="110" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="100%" stop-color="#2563EB"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Main rounded chat card with safe ~10% outer margin -->
+  <rect x="13" y="13" width="102" height="102" rx="26" fill="url(#bgGrad)" stroke="url(#accentGrad)" stroke-width="3.5"/>
+
+  <!-- Subtle inner top highlight -->
+  <path d="M36 16.5 H92" stroke="#93C5FD" stroke-opacity="0.45" stroke-width="2" stroke-linecap="round"/>
+
+  <!-- Stylized Chinese character '文' / title glyph on top-left to center -->
+  <g stroke="#F8FAFC" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M56 32 V40"/>
+    <path d="M33 43 H79"/>
+    <path d="M44 45 C46 58 55 70 71 79"/>
+    <path d="M68 45 C65 60 54 72 35 80"/>
+  </g>
+
+  <!-- Bottom-left minimal title bar lines -->
+  <rect x="28" y="92" width="32" height="5.5" rx="2.75" fill="#94A3B8" fill-opacity="0.7"/>
+  <rect x="28" y="83" width="20" height="4.5" rx="2.25" fill="#38BDF8" fill-opacity="0.6"/>
+
+  <!-- Crisp floating sparkle / translation badge -->
+  <circle cx="94" cy="91.5" r="19" fill="url(#badgeGrad)" stroke="#0F172A" stroke-width="3"/>
+  <path d="M94 80 L96.8 88.5 L105 91.5 L96.8 94.5 L94 103 L91.2 94.5 L83 91.5 L91.2 88.5 Z" fill="#F8FAFC"/>
+</svg>

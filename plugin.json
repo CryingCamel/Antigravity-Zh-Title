@@ -1,0 +1,16 @@
+{
+  "name": "agy-zh-title",
+  "displayName": "中文会话标题",
+  "version": "1.0.0",
+  "description": "自动将 Antigravity 英文会话标题改写为简洁明了的简体中文名词短语并写回原生标题，支持专有名词保护与无损还原。",
+  "author": {
+    "name": "CryingCamel",
+    "url": "https://github.com/CryingCamel"
+  },
+  "homepage": "https://github.com/CryingCamel/Antigravity-Zh-Title",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/CryingCamel/Antigravity-Zh-Title"
+  },
+  "logo": "assets/logo.svg"
+}

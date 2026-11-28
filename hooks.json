@@ -1,0 +1,11 @@
+{
+  "agy-zh-title-auto": {
+    "Stop": [
+      {
+        "type": "command",
+        "command": "node -e \"const f=require('fs'),p=require('path'),o=require('os'),u=require('url'),e=process.env;const dirs=[e.PLUGIN_ROOT,e.AGY_PLUGIN_ROOT,p.join(o.homedir(),'.gemini','config','plugins','agy-zh-title'),'.'];let hit=0;for(const d of dirs){if(!d)continue;const s=p.resolve(d,'scripts','on-stop.mjs');if(f.existsSync(s)){hit=1;import(u.pathToFileURL(s).href).catch(()=>process.stdout.write('{}\\n'));break;}}if(!hit)process.stdout.write('{}\\n')\"",
+        "timeout": 5
+      }
+    ]
+  }
+}

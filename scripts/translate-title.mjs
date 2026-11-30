@@ -159,7 +159,8 @@ export function extractChineseIntentFromUserMsg(rawText) {
 }
 
 /**
- * Detect when the host-generated English title is empty, too weak, or mismatches user content.
+ * Detect when the host-generated English title clearly misclassifies a built-in slash command
+ * (e.g. Antigravity /swarm misclassified as Docker Swarm).
  * @param {string} currentTitle
  * @param {string} userMsg
  * @returns {boolean}
@@ -167,12 +168,7 @@ export function extractChineseIntentFromUserMsg(rawText) {
 export function isAutoTitleSuspiciousOrWeak(currentTitle, userMsg) {
   const title = String(currentTitle || '').trim();
   const msg = String(userMsg || '').trim();
-  if (!title) return true;
-
-  const words = title.split(/\s+/).filter(Boolean);
-  const looksSingleFileOrToken =
-    words.length === 1 && (/^[A-Za-z0-9_.-]+\.[A-Za-z0-9]{1,8}$/.test(title) || title.length <= 14);
-  if (looksSingleFileOrToken && hasChinese(msg)) return true;
+  if (!title) return false;
 
   const slashMatches = msg.match(/(?:^|[^A-Za-z0-9_])\/([a-z0-9_-]+)/gi) || [];
   for (const rawCmd of slashMatches) {
@@ -201,10 +197,15 @@ async function fetchConversationWithWait(conversationId, config, fromHook) {
 
 export async function deriveChineseTitle(conv, context, config) {
   const currentTitle = String(conv.annotations?.title || '').trim();
-  const { userMessages, assistantReply } = context;
+  const { userMessages = [], assistantReply = '' } = context || {};
   const firstUser = userMessages[0] || String(conv.state?.summary || '').trim();
 
-  if (config.ai && userMessages.length > 0) {
+  // Never race ahead of Antigravity's native title summarizer when annotations.title is still empty.
+  if (!currentTitle) {
+    return { ok: false, text: '', engine: '', reason: 'waiting-for-native-title' };
+  }
+
+  if (config?.ai && userMessages.length > 0) {
     const aiRes = await summarizeTitleWithAi({
       userMessages,
       assistantReply,
@@ -216,38 +217,22 @@ export async function deriveChineseTitle(conv, context, config) {
     }
   }
 
-  const intent = extractChineseIntentFromUserMsg(firstUser);
-  const weakOrSuspicious = isAutoTitleSuspiciousOrWeak(currentTitle, firstUser);
-
-  if (intent && (weakOrSuspicious || (intent.length <= 18 && firstUser.length <= 45))) {
-    return { ok: true, text: intent, engine: 'content' };
-  }
-
-  if (currentTitle && shouldTranslateTitle(currentTitle)) {
-    const tr = await translateTitle(currentTitle, {
-      engine: config.engine,
-      targetLang: config.targetLang,
-      protectedTerms: config.protectedTerms
-    });
-    if (tr.ok && !tr.unchanged && tr.text) {
-      return { ok: true, text: tr.text, engine: tr.engine };
+  // Only override the host's native summary when there is a proven slash-command misclassification.
+  if (isAutoTitleSuspiciousOrWeak(currentTitle, firstUser)) {
+    const intent = extractChineseIntentFromUserMsg(firstUser);
+    if (intent) {
+      return { ok: true, text: intent, engine: 'content' };
     }
   }
 
-  if (intent) {
-    return { ok: true, text: intent, engine: 'content-fallback' };
-  }
-
-  if (firstUser && hasChinese(firstUser)) {
-    const fallback = normalizeToNounTitle(
-      firstUser
-        .replace(/https?:\/\/\S+/gi, '')
-        .replace(/[A-Za-z]:\\[^\s]+/g, '')
-        .split(/[。！？!?\n]/)[0]
-        .slice(0, 24)
-    );
-    if (fallback && hasChinese(fallback)) {
-      return { ok: true, text: fallback, engine: 'summary-fallback' };
+  if (shouldTranslateTitle(currentTitle)) {
+    const tr = await translateTitle(currentTitle, {
+      engine: config?.engine,
+      targetLang: config?.targetLang,
+      protectedTerms: config?.protectedTerms
+    });
+    if (tr.ok && !tr.unchanged && tr.text) {
+      return { ok: true, text: tr.text, engine: tr.engine };
     }
   }
 

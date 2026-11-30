@@ -9,8 +9,10 @@ const URL_OR_PATH_RE = /^(?:(?:https?|file):\/\/\S+|[A-Za-z]:[\\/]\S+|(?:~\/|\.\
 
 const DEFAULT_PROTECTED_TERMS = [
   'Antigravity Context Viewer',
+  'DeepSeek Harness',
   'Obsidian Prism',
   'Agy Powertools',
+  'Pixel Paper',
   'Antigravity',
   'JavaScript',
   'TypeScript',

@@ -352,12 +352,15 @@ async function runScanPass(session, pendingMap, { includeArchived = false, dryRu
     const id = item.id;
     const currentTitle = item.title;
 
-    if (currentTitle && hasChinese(currentTitle)) continue;
+    // Wait for Antigravity to generate its native English summary title first;
+    // writing to annotations.title while empty would suppress native auto-summarization.
+    if (!currentTitle) continue;
+    if (hasChinese(currentTitle)) continue;
 
     const tracked = state.items[id];
     if (tracked) {
       if (currentTitle === tracked.translatedTitle) continue;
-      if (currentTitle && currentTitle !== tracked.originalTitle && currentTitle !== tracked.translatedTitle) {
+      if (currentTitle !== tracked.originalTitle && currentTitle !== tracked.translatedTitle) {
         continue;
       }
     }
@@ -367,10 +370,6 @@ async function runScanPass(session, pendingMap, { includeArchived = false, dryRu
 
     const pendingInfo = pendingMap.get(id);
     const context = readConversationContext(id, pendingInfo?.transcriptPath || '');
-
-    if (!currentTitle && context.userMessages.length === 0 && !item.summary) {
-      continue;
-    }
 
     const derived = await deriveChineseTitle(
       {
